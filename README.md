@@ -1,10 +1,10 @@
 # Discord Repeater Bot
 
-Posts one configured message to one Discord channel every 30 minutes.
+Posts one configured message to one Discord channel every hour.
 
 ## Current setup
 
-The always-on version is in [`cloudflare-worker/`](cloudflare-worker/README.md). It runs on Cloudflare Workers' free cron trigger every 30 minutes, so it keeps posting even when your PC is off.
+The always-on version is in [`cloudflare-worker/`](cloudflare-worker/README.md). It runs on Cloudflare Workers' free cron trigger every hour, so it keeps posting even when your PC is off.
 
 The Python bot (`bot.py`) is kept as a local/testing version.
 
@@ -50,15 +50,15 @@ Then edit `config.json`:
 {
   "channel_id": 123456789012345678,
   "message": "Your message here",
-  "interval_minutes": 30,
+  "interval_minutes": 60,
   "send_on_start": true
 }
 ```
 
 - `channel_id`: the channel where the message should be posted.
 - `message`: the text to repeat. Use `\n` inside the JSON string for a new line.
-- `interval_minutes`: how often to post. 30 is safe.
-- `send_on_start`: `true` posts once immediately, then every 30 minutes. Set to `false` if you want the first post after 30 minutes.
+- `interval_minutes`: how often to post. 60 is safe.
+- `send_on_start`: `true` posts once immediately, then every hour. Set to `false` if you want the first post after 1 hour.
 
 ### 4. Install and run
 
@@ -112,6 +112,6 @@ sudo loginctl enable-linger "$USER"
 
 ## Notes
 
-- Discord throttles spam. One message every 30 minutes is fine; do not set very short intervals.
+- Discord throttles spam. One message every hour is fine; do not set very short intervals.
 - If the bot cannot post, check that it has **View Channels** and **Send Messages** in that specific channel.
 - If you only need one-way announcements, a Discord webhook can also work, but a bot is easier to extend later.

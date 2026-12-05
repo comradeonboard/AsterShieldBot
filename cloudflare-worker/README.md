@@ -5,7 +5,7 @@ so your own computer does not need to stay on.
 
 It uses a free Cloudflare Workers Cron Trigger:
 
-- runs every 30 minutes
+- runs every hour
 - free plan includes 5 cron triggers and 100,000 requests per day
 - no credit card or server required
 - sends the notice as the **Aster Shield** bot using the bot token
@@ -35,8 +35,8 @@ Paste the token when prompted. It is stored by Cloudflare, not in the repository
 npm run deploy
 ```
 
-That’s it. The cron trigger starts running on Cloudflare’s servers every 30
-minutes, even when your PC is off.
+That’s it. The cron trigger starts running on Cloudflare’s servers every hour,
+even when your PC is off.
 
 ## Test the scheduled handler locally
 
@@ -56,7 +56,7 @@ npm run dev
 In another terminal, trigger the scheduled handler:
 
 ```bash
-curl "http://localhost:8787/__scheduled?cron=*/30+*+*+*+*"
+curl "http://localhost:8787/__scheduled?cron=0+*+*+*+*"
 ```
 
 A message should appear in the configured Discord channel. Stop the local server
@@ -68,7 +68,7 @@ with `Ctrl+C` afterward.
 - Channel: edit `CHANNEL_ID` in `wrangler.toml`, then run `npm run deploy`.
 - Interval: edit the cron expression in `wrangler.toml`, then run `npm run deploy`.
 
-The cron expression `*/30 * * * *` means every 30 minutes. Cloudflare cron
+The cron expression `0 * * * *` means every hour. Cloudflare cron
 triggers use UTC, but a fixed interval is the same regardless of timezone.
 
 ## Security
