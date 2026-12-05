@@ -15,7 +15,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
-log = logging.getLogger("discord-repeater")
+log = logging.getLogger("aster-shield-discord-bot")
 
 TOKEN = os.getenv("DISCORD_TOKEN", "").strip()
 
