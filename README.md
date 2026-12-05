@@ -1,6 +1,6 @@
 # Discord Repeater Bot
 
-Posts one configured message to one Discord channel every 15 minutes.
+Posts one configured message to one Discord channel every 30 minutes.
 
 ## 1. Create the Discord bot
 
@@ -42,15 +42,15 @@ Then edit `config.json`:
 {
   "channel_id": 123456789012345678,
   "message": "Your message here",
-  "interval_minutes": 15,
+  "interval_minutes": 30,
   "send_on_start": true
 }
 ```
 
 - `channel_id`: the channel where the message should be posted.
 - `message`: the text to repeat. Use `\n` inside the JSON string for a new line.
-- `interval_minutes`: how often to post. 15 is safe.
-- `send_on_start`: `true` posts once immediately, then every 15 minutes. Set to `false` if you want the first post after 15 minutes.
+- `interval_minutes`: how often to post. 30 is safe.
+- `send_on_start`: `true` posts once immediately, then every 30 minutes. Set to `false` if you want the first post after 30 minutes.
 
 ## 4. Install and run
 
@@ -104,6 +104,6 @@ sudo loginctl enable-linger "$USER"
 
 ## Notes
 
-- Discord throttles spam. One message every 15 minutes is fine; do not set very short intervals.
+- Discord throttles spam. One message every 30 minutes is fine; do not set very short intervals.
 - If the bot cannot post, check that it has **View Channels** and **Send Messages** in that specific channel.
 - If you only need one-way announcements, a Discord webhook can also work, but a bot is easier to extend later.

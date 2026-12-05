@@ -1,6 +1,6 @@
 {
   "channel_id": 1570887591446712352,
   "message": "🛡️ **ASTER SHIELD | COMMUNITY SAFETY NOTICE**\n\nYour safety matters. Please read and follow these important security guidelines:\n\n🔹 **Beware of Scammers:** Never share your passwords, OTPs, seed phrases or private keys with anyone.\n\n🔹 **Watch Out for Impersonators:** Scammers may pretend to be Aster team members, admins or moderators.\n\n🔹 **No Admin DMs:** Our admins and moderators will NEVER DM you first to offer support, request funds or ask for sensitive information.\n\n🔹 **Complete Verification:** Make sure you complete the server verification process to access the community.\n\n🔹 **Stay Alert:** Don't click suspicious links or connect your wallet to untrusted websites.\n\nIf you receive a suspicious message, report it to the moderation team through an official channel.\n\n**Stay alert. Stay verified. Stay safe.**\n\nAster Africa Team",
-  "interval_minutes": 15,
+  "interval_minutes": 30,
   "send_on_start": true
 }

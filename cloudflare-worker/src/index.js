@@ -9,7 +9,7 @@ export default {
 
   async fetch() {
     return new Response(
-      "Aster Shield repeater is running. The safety notice posts every 15 minutes.\n",
+      "Aster Shield repeater is running. The safety notice posts every 30 minutes.\n",
       {
         status: 200,
         headers: { "content-type": "text/plain; charset=utf-8" },
