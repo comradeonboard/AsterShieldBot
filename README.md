@@ -2,7 +2,15 @@
 
 Posts one configured message to one Discord channel every 30 minutes.
 
-## 1. Create the Discord bot
+## Current setup
+
+The always-on version is in [`cloudflare-worker/`](cloudflare-worker/README.md). It runs on Cloudflare Workers' free cron trigger every 30 minutes, so it keeps posting even when your PC is off.
+
+The Python bot (`bot.py`) is kept as a local/testing version.
+
+## Local Python version
+
+### 1. Create the Discord bot
 
 1. Go to <https://discord.com/developers/applications> and click **New Application**.
 2. Open the **Bot** tab and click **Reset Token**. Copy the token.
@@ -17,7 +25,7 @@ Posts one configured message to one Discord channel every 30 minutes.
 
 You do **not** need the Message Content intent for this bot, because it only sends messages and does not read them.
 
-## 2. Get the channel ID
+### 2. Get the channel ID
 
 In Discord:
 
@@ -26,7 +34,7 @@ In Discord:
 
 It will look like a long number, for example `123456789012345678`.
 
-## 3. Configure
+### 3. Configure
 
 ```bash
 cd ~/discord-repeater
@@ -52,7 +60,7 @@ Then edit `config.json`:
 - `interval_minutes`: how often to post. 30 is safe.
 - `send_on_start`: `true` posts once immediately, then every 30 minutes. Set to `false` if you want the first post after 30 minutes.
 
-## 4. Install and run
+### 4. Install and run
 
 ```bash
 cd ~/discord-repeater
@@ -64,9 +72,9 @@ python bot.py
 
 Stop it with `Ctrl+C`.
 
-## Keeping it online
+## Keeping the local Python version online
 
-A bot only posts while the Python process is running. Keep it on a machine that stays online, such as a Raspberry Pi, a VPS, or an always-on PC.
+A local bot only posts while the Python process is running. To keep this version online, use a machine that stays on, such as a Raspberry Pi, a VPS, or an always-on PC. For the current 24/7 deployment, use the Cloudflare Worker in [`cloudflare-worker/`](cloudflare-worker/README.md).
 
 For a simple always-on setup on Linux, create a systemd service:
 
