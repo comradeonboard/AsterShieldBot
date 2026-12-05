@@ -1,0 +1,12 @@
+name = "aster-shield-repeater"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+CHANNEL_ID = "1570887591446712352"
+
+[observability]
+enabled = true
