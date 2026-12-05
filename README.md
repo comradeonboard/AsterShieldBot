@@ -1,4 +1,4 @@
-# Aster Shield Discord Bot
+# Discord Repeater Bot
 
 Posts one configured message to one Discord channel every hour.
 
@@ -37,7 +37,7 @@ It will look like a long number, for example `123456789012345678`.
 ### 3. Configure
 
 ```bash
-cd ~/aster-shield-discord-bot
+cd ~/discord-repeater
 cp .env.example .env
 nano .env
 ```
@@ -63,7 +63,7 @@ Then edit `config.json`:
 ### 4. Install and run
 
 ```bash
-cd ~/aster-shield-discord-bot
+cd ~/discord-repeater
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -79,15 +79,15 @@ A local bot only posts while the Python process is running. To keep this version
 For a simple always-on setup on Linux, create a systemd service:
 
 ```ini
-# ~/.config/systemd/user/aster-shield-bot.service
+# ~/.config/systemd/user/discord-repeater.service
 [Unit]
-Description=Aster Shield Discord Bot
+Description=Discord repeater bot
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-WorkingDirectory=%h/aster-shield-discord-bot
-ExecStart=%h/aster-shield-discord-bot/.venv/bin/python %h/aster-shield-discord-bot/bot.py
+WorkingDirectory=%h/discord-repeater
+ExecStart=%h/discord-repeater/.venv/bin/python %h/discord-repeater/bot.py
 Restart=on-failure
 RestartSec=10
 
@@ -99,9 +99,9 @@ Then:
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable --now aster-shield-bot
-systemctl --user status aster-shield-bot
-journalctl --user -u aster-shield-bot -f
+systemctl --user enable --now discord-repeater
+systemctl --user status discord-repeater
+journalctl --user -u discord-repeater -f
 ```
 
 If you need it to keep running after you log out:

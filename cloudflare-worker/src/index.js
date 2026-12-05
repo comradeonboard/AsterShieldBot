@@ -9,7 +9,7 @@ export default {
 
   async fetch() {
     return new Response(
-      "Aster Shield Discord Bot is running. The safety notice posts every hour.\n",
+      "Aster Shield repeater is running. The safety notice posts every hour.\n",
       {
         status: 200,
         headers: { "content-type": "text/plain; charset=utf-8" },
@@ -37,7 +37,7 @@ async function postMessage(env) {
         Authorization: `Bot ${env.DISCORD_TOKEN}`,
         "Content-Type": "application/json",
         "User-Agent":
-          "DiscordBot (https://github.com/comradeonboard/aster-shield-discord-bot, 1.0)",
+          "DiscordBot (https://github.com/comradeonboard/discord-repeater, 1.0)",
       },
       body: JSON.stringify({
         content: MESSAGE,

@@ -8,7 +8,7 @@ It uses a free Cloudflare Workers Cron Trigger:
 - runs every hour
 - free plan includes 5 cron triggers and 100,000 requests per day
 - no credit card or server required
-- sends the notice as the **Aster Shield Discord Bot** using the bot token
+- sends the notice as the **Aster Shield** bot using the bot token
 
 ## One-time setup
 
@@ -16,7 +16,7 @@ It uses a free Cloudflare Workers Cron Trigger:
 2. Open a terminal in this folder:
 
 ```bash
-cd ~/aster-shield-discord-bot/cloudflare-worker
+cd ~/discord-repeater/cloudflare-worker
 npm install
 npx wrangler login
 ```
