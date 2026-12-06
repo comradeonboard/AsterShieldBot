@@ -1,6 +1,8 @@
-# Discord Repeater Bot
+# AsterShieldBot
 
-Posts one configured message to one Discord channel every hour.
+Posts the Aster Shield safety notice to a Discord channel every hour.
+
+Repository: <https://github.com/comradeonboard/AsterShieldBot>
 
 ## Current setup
 
@@ -81,7 +83,7 @@ For a simple always-on setup on Linux, create a systemd service:
 ```ini
 # ~/.config/systemd/user/discord-repeater.service
 [Unit]
-Description=Discord repeater bot
+Description=AsterShieldBot
 After=network-online.target
 Wants=network-online.target
 

@@ -63,9 +63,12 @@ async def send_repeat_message():
     if channel is None:
         return
 
+    # Styled embed with the Aster light-brown accent bar (#E6BC8B).
+    embed = discord.Embed(description=MESSAGE, color=0xE6BC8B)
+
     try:
-        await channel.send(MESSAGE)
-        log.info("Posted scheduled message in #%s.", getattr(channel, "name", CHANNEL_ID))
+        await channel.send(embed=embed)
+        log.info("Posted scheduled notice in #%s.", getattr(channel, "name", CHANNEL_ID))
     except discord.Forbidden:
         log.error("The bot lacks Send Messages permission in channel %s.", CHANNEL_ID)
     except discord.HTTPException as exc:

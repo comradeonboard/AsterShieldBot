@@ -1,6 +1,8 @@
-import { MESSAGE } from "./message.js";
+import { EMBED, MESSAGE } from "./message.js";
 
 const DISCORD_API = "https://discord.com/api/v10";
+const USER_AGENT =
+  "DiscordBot (https://github.com/comradeonboard/AsterShieldBot, 1.0)";
 
 export default {
   async scheduled(controller, env, ctx) {
@@ -18,6 +20,28 @@ export default {
   },
 };
 
+async function send(env, payload) {
+  const response = await fetch(
+    `${DISCORD_API}/channels/${env.CHANNEL_ID}/messages`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bot ${env.DISCORD_TOKEN}`,
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+      },
+      body: JSON.stringify(payload),
+    },
+  );
+
+  if (!response.ok) {
+    const body = await response.text();
+    console.error(`Discord API returned ${response.status}: ${body}`);
+  }
+
+  return response;
+}
+
 async function postMessage(env) {
   if (!env.DISCORD_TOKEN) {
     console.error("DISCORD_TOKEN secret is missing.");
@@ -29,28 +53,30 @@ async function postMessage(env) {
     return;
   }
 
-  const response = await fetch(
-    `${DISCORD_API}/channels/${env.CHANNEL_ID}/messages`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bot ${env.DISCORD_TOKEN}`,
-        "Content-Type": "application/json",
-        "User-Agent":
-          "DiscordBot (https://github.com/comradeonboard/discord-repeater, 1.0)",
-      },
-      body: JSON.stringify({
-        content: MESSAGE,
-        allowed_mentions: { parse: [] },
-      }),
-    },
-  );
+  // Preferred: a styled embed with the Aster light-brown accent bar.
+  const embedded = await send(env, {
+    embeds: [EMBED],
+    allowed_mentions: { parse: [] },
+  });
 
-  if (!response.ok) {
-    const body = await response.text();
-    console.error(`Discord API returned ${response.status}: ${body}`);
+  if (embedded.ok) {
+    console.log(`Posted safety notice (embed) at ${new Date().toISOString()}.`);
     return;
   }
 
-  console.log(`Posted safety notice at ${new Date().toISOString()}.`);
+  // Fallback: if the bot lacks "Embed Links", post the same text as a plain
+  // message so the safety notice never stops going out.
+  if (embedded.status === 403) {
+    console.warn("Missing Embed Links; falling back to plain text.");
+    const text = await send(env, {
+      content: MESSAGE,
+      allowed_mentions: { parse: [] },
+    });
+    if (text.ok) {
+      console.log(
+        `Posted safety notice (text fallback) at ${new Date().toISOString()}.`,
+      );
+    }
+    return;
+  }
 }
